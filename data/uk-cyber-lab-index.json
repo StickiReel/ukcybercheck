@@ -1,0 +1,384 @@
+{
+  "schemaVersion": "1.0.0",
+  "site": "https://ukcybercheck.co.uk",
+  "lastVerified": "2026-12-23",
+  "currency": "GBP",
+  "vatRate": 0.2,
+  "editorialPolicy": {
+    "rankingScale": [
+      "Best-in-Class",
+      "Best-Value",
+      "Free / Built-In"
+    ],
+    "zeroSlopBan": [
+      "Consumer VPN fear-mongering",
+      "Data-broker removal subscriptions (Incogni, DeleteMe, Aura)",
+      "Scareware or pay-to-rank antivirus (TotalAV, Scanguard)",
+      "Paid placements or affiliate-weighted rankings"
+    ],
+    "primarySources": [
+      {
+        "name": "SE Labs Endpoint Security Home & Enterprise Q3 2026",
+        "published": "2026-11-12",
+        "url": "https://selabs.uk/reports/"
+      },
+      {
+        "name": "AV-TEST Windows 11 Home Security Test",
+        "published": "2026-10-31",
+        "url": "https://www.av-test.org/en/antivirus/home-windows/"
+      },
+      {
+        "name": "AV-Comparatives Business Security Test (Aug–Nov 2026)",
+        "published": "2026-12-15",
+        "url": "https://www.av-comparatives.org/enterprise/"
+      },
+      {
+        "name": "ETH Zurich Zero-Knowledge Password Manager Study",
+        "published": "2026-02-16",
+        "url": "https://ethz.ch/en.html"
+      },
+      {
+        "name": "Cure53 Public Security Audits (Bitwarden, Proton)",
+        "published": "2026-06-01",
+        "url": "https://cure53.de/"
+      },
+      {
+        "name": "OpenPhish & CERT Polska Fresh Phishing DNS Benchmark (arXiv:2612.34034)",
+        "published": "2026-12-21",
+        "url": "https://arxiv.org/abs/2612.34034"
+      },
+      {
+        "name": "GOV.UK Cyber Essentials Funding Package",
+        "published": "2026-11-03",
+        "url": "https://www.gov.uk/government/publications/cyber-essentials-funding-package"
+      },
+      {
+        "name": "NCSC Requirements for IT Infrastructure v3.3 & IASME Danzell",
+        "published": "2026-04-27",
+        "url": "https://www.ncsc.gov.uk/cyberessentials/overview"
+      }
+    ]
+  },
+  "iasmeFees2026": {
+    "effectiveDate": "2026-04-27",
+    "questionSet": "Danzell (NCSC v3.3)",
+    "bands": [
+      {
+        "id": "micro",
+        "label": "Micro (0–9 staff)",
+        "minStaff": 0,
+        "maxStaff": 9,
+        "standardExVat": 320,
+        "firstStepExVat": 80,
+        "cePlusTypicalExVatRange": [
+          1200,
+          1600
+        ]
+      },
+      {
+        "id": "small",
+        "label": "Small (10–49 staff)",
+        "minStaff": 10,
+        "maxStaff": 49,
+        "standardExVat": 440,
+        "firstStepExVat": 110,
+        "cePlusTypicalExVatRange": [
+          1500,
+          2200
+        ]
+      },
+      {
+        "id": "medium",
+        "label": "Medium (50–249 staff)",
+        "minStaff": 50,
+        "maxStaff": 249,
+        "standardExVat": 500,
+        "firstStepExVat": 125,
+        "cePlusTypicalExVatRange": [
+          2000,
+          3200
+        ]
+      },
+      {
+        "id": "large",
+        "label": "Large (250+ staff)",
+        "minStaff": 250,
+        "maxStaff": null,
+        "standardExVat": 600,
+        "firstStepExVat": null,
+        "cePlusTypicalExVatRange": [
+          2800,
+          5000
+        ]
+      }
+    ]
+  },
+  "fundingSchemes": {
+    "firstStepFund": {
+      "name": "Cyber Essentials First Step Fund",
+      "discountPercent": 75,
+      "potGbp": 2400000,
+      "estimatedSmes": 6000,
+      "eligibleMaxStaff": 249,
+      "noCeInLastYears": 4,
+      "deadline": "2027-03-31",
+      "deadlineNote": "Closes 31 March 2027 or earlier if the £2.4m pot is exhausted. Year 2 renewal reverts to full standard IASME price.",
+      "sourceUrl": "https://www.gov.uk/government/publications/cyber-essentials-funding-package"
+    },
+    "suppliersGrant": {
+      "name": "Cyber Resilience Pledge: Cyber Essentials for Suppliers Grant",
+      "discountPercent": 100,
+      "includesCyberAdvisor": true,
+      "deadline": "2029-03-31",
+      "deadlineNote": "Open until 31 March 2029 for SME suppliers nominated by one of the 230+ Cyber Resilience Pledge signatories.",
+      "sourceUrl": "https://www.gov.uk/government/publications/cyber-essentials-funding-package"
+    }
+  },
+  "v33DanzellChecks": [
+    {
+      "id": "mfa_cloud",
+      "label": "MFA enforced on all cloud services (email, Microsoft 365, Google Workspace, finance)",
+      "autoFail": true,
+      "tip": "Under v3.3 Danzell, missing MFA on any in-scope cloud service is an automatic fail."
+    },
+    {
+      "id": "supported_os",
+      "label": "All laptops, phones, servers and routers run vendor-supported OS versions (no Windows 10 EOL without ESU)",
+      "autoFail": true,
+      "tip": "Unsupported OS or firmware anywhere in scope causes an automatic fail unless strictly segregated."
+    },
+    {
+      "id": "auto_updates",
+      "label": "High/critical security updates applied within 14 days (automated patching enabled)",
+      "autoFail": true,
+      "tip": "v3.3 requires critical and high-risk updates on OS, browsers, and apps within 14 days."
+    },
+    {
+      "id": "separate_admin",
+      "label": "Separate administrator accounts used only for admin tasks (never daily email or web browsing)",
+      "autoFail": true,
+      "tip": "Standard user accounts must be used for day-to-day work; admin privileges strictly separated."
+    },
+    {
+      "id": "firewalls_home",
+      "label": "Boundary firewalls enabled on office networks and software firewalls active on all home/remote laptops",
+      "autoFail": true,
+      "tip": "Home-worker laptops are in scope; software firewalls must be active and default router passwords changed."
+    },
+    {
+      "id": "malware_protection",
+      "label": "Approved anti-malware (e.g., Defender, ESET, Bitdefender) running and updating on every endpoint",
+      "autoFail": true,
+      "tip": "Must be active, up to date, and configured to scan files automatically and block malicious web pages."
+    },
+    {
+      "id": "cloud_scope",
+      "label": "All third-party cloud SaaS storing company data included in scope (not just office PCs)",
+      "autoFail": true,
+      "tip": "IASME Danzell tightened cloud scoping — accounting, CRM, and file-sharing SaaS are in scope."
+    },
+    {
+      "id": "password_policy",
+      "label": "Unique passwords (minimum 8+ characters, ideally 12+ via password manager) plus brute-force lockout",
+      "autoFail": false,
+      "tip": "Combine a team password manager with MFA and account lockout on failed attempts."
+    },
+    {
+      "id": "asset_inventory",
+      "label": "Up-to-date list of every company and BYOD device accessing work data",
+      "autoFail": false,
+      "tip": "You must declare device counts accurately on the Danzell questionnaire, including mobiles."
+    },
+    {
+      "id": "backup_tested",
+      "label": "Encrypted, offline or immutable backups tested for restoration (good practice for CE & resilience)",
+      "autoFail": false,
+      "tip": "Not a mandatory CE control, but essential for surviving ransomware and passing client questionnaires."
+    }
+  ],
+  "categories": [
+    {
+      "id": "password-managers",
+      "name": "Password Managers",
+      "primaryEvidence": "Cure53 audits, ETH Zurich Feb 2026 zero-knowledge study, open-source code verifiability",
+      "ladder": [
+        {
+          "tier": "Best-in-Class",
+          "toolId": "1password",
+          "name": "1Password",
+          "summary": "Dual-key defence (Master Password + 128-bit Secret Key), best family and SME usability, SOC 2 & independent audits.",
+          "ukPrice": "~£2.40–£3/mo personal; ~£6.40/user/mo Business"
+        },
+        {
+          "tier": "Best-Value",
+          "toolId": "bitwarden",
+          "name": "Bitwarden",
+          "summary": "Fully open-source, Cure53-audited, EU data residency option, unbeatable Teams value (~$4/user/mo) and generous Free tier.",
+          "ukPrice": "£0 Free / ~£10–£16/yr Premium"
+        },
+        {
+          "tier": "Free / Built-In",
+          "toolId": "keepassxc",
+          "name": "KeePassXC (or Bitwarden Free)",
+          "summary": "KeePassXC is 100% offline, audited open-source with £0 subscription forever; Bitwarden Free gives unlimited cloud-synced passwords.",
+          "ukPrice": "£0 Forever"
+        }
+      ],
+      "alternatives": [
+        {
+          "toolId": "proton-pass",
+          "name": "Proton Pass",
+          "note": "Open-source, Cure53-audited, Swiss jurisdiction, built-in email aliases (£0 Free / ~£2–£4/mo Plus)."
+        }
+      ],
+      "notRecommendedTop3": [
+        {
+          "toolId": "dashlane",
+          "name": "Dashlane",
+          "verdict": "Safe for existing users to keep (AES-256 + Argon2d, zero breaches, patched ETH Zurich Feb 2026 promptly), but misses our Top 3 for newcomers: closed-source, discontinued Free tier, pricier with bundled Hotspot Shield VPN bloat, and no 128-bit Secret Key."
+        }
+      ]
+    },
+    {
+      "id": "endpoint-av",
+      "name": "Endpoint Security & Antivirus",
+      "primaryEvidence": "SE Labs Q3 2026 (12 Nov 2026), AV-TEST Windows 11 Home (Oct 2026), AV-Comparatives Business (15 Dec 2026)",
+      "ladder": [
+        {
+          "tier": "Best-in-Class",
+          "toolId": "eset",
+          "name": "ESET (Home / PROTECT) & Huntress (SME MDR)",
+          "summary": "ESET scored 100% Total Accuracy (AAA) at SE Labs Q3 2026 with tiny footprint and zero scareware; Huntress adds 24/7 human-backed MDR for UK SMEs.",
+          "ukPrice": "ESET ~£35–£50/yr; Huntress ~£3–£5/endpoint/mo"
+        },
+        {
+          "tier": "Best-Value",
+          "toolId": "bitdefender",
+          "name": "Bitdefender (or F-Secure Total)",
+          "summary": "Top marks in AV-TEST Oct 2026 and AV-Comparatives Dec 2026; F-Secure offers Finnish engineering and clean UK banking protection.",
+          "ukPrice": "~£25–£60/yr"
+        },
+        {
+          "tier": "Free / Built-In",
+          "toolId": "microsoft-defender",
+          "name": "Microsoft Defender (Windows 11 Built-In)",
+          "summary": "Certified by AV-TEST and AV-Comparatives. Most careful UK home Windows users do not need to pay for third-party antivirus.",
+          "ukPrice": "£0 (built-in)"
+        }
+      ],
+      "hypeWarning": "In SE Labs Q3 2026 (12 Nov 2026), heavily marketed TotalAV Premium, Scanguard, and Malwarebytes Premium all dropped to AA while ESET and Sophos hit 100% AAA."
+    },
+    {
+      "id": "dns-phishing",
+      "name": "DNS & Phishing Blocking",
+      "primaryEvidence": "arXiv:2612.34034 (21 Dec 2026, 9,646 fresh phishing domains across OpenPhish & CERT Polska)",
+      "ladder": [
+        {
+          "tier": "Best-in-Class",
+          "toolId": "nextdns",
+          "name": "NextDNS",
+          "summary": "Enable Hagezi TIF blocklist (81% blocked at 24h, 0.2–0.9% false positives) plus newly-registered-domain blocking across routers, phones, and laptops.",
+          "ukPrice": "£0 Free (300k/mo) / £17.90/yr Pro"
+        },
+        {
+          "tier": "Best-Value",
+          "toolId": "control-d",
+          "name": "Control D",
+          "summary": "Engineering-led custom DNS with Hagezi lists and flexible routing profiles for power users and small offices.",
+          "ukPrice": "~£16–£32/yr"
+        },
+        {
+          "tier": "Free / Built-In",
+          "toolId": "cloudflare-1112",
+          "name": "Cloudflare 1.1.1.2 / Quad9 (9.9.9.9)",
+          "summary": "Zero-account protection in 2 minutes. Cloudflare 1.1.1.2 led OpenPhish (70% at 1h); Swiss non-profit Quad9 led CERT Polska (88% at 6h).",
+          "ukPrice": "£0 Forever"
+        }
+      ]
+    },
+    {
+      "id": "hardware-2fa",
+      "name": "Hardware 2FA & Passkeys",
+      "primaryEvidence": "FIDO2 / WebAuthn standard (NCSC #1 phishing-resistant authentication control), open-source firmware audits",
+      "ladder": [
+        {
+          "tier": "Best-in-Class",
+          "toolId": "yubikey",
+          "name": "YubiKey (Yubico) & Nitrokey (Open-Source)",
+          "summary": "YubiKey is the universal FIDO2 gold standard; Nitrokey (Made in Germany) offers audited open-source hardware and firmware. Always buy two (primary + backup).",
+          "ukPrice": "~£25–£60/key"
+        },
+        {
+          "tier": "Best-Value",
+          "toolId": "token2",
+          "name": "Token2",
+          "summary": "Swiss-engineered FIDO2/TOTP hardware keys at a fraction of YubiKey cost — ideal for UK SME team rollouts.",
+          "ukPrice": "~£12–£20/key"
+        },
+        {
+          "tier": "Free / Built-In",
+          "toolId": "device-passkeys",
+          "name": "Device Passkeys (Apple / Google / Windows Hello)",
+          "summary": "Phishing-resistant FIDO2 sign-in already built into modern iPhones, Androids, Macs, and Windows PCs.",
+          "ukPrice": "£0 Forever"
+        }
+      ]
+    },
+    {
+      "id": "encrypted-backup",
+      "name": "Encrypted Backup (3-2-1 Resilience)",
+      "primaryEvidence": "Zero-knowledge client-side encryption, immutable/versioned ransomware recovery, 3-2-1 backup standard",
+      "ladder": [
+        {
+          "tier": "Best-in-Class",
+          "toolId": "backblaze",
+          "name": "Backblaze (Home/PC) & Tresorit (UK SME Cloud)",
+          "summary": "Backblaze gives set-and-forget unlimited PC/Mac backup with 1-year version history; Tresorit gives Swiss zero-knowledge E2E cloud for regulated UK SMEs.",
+          "ukPrice": "Backblaze ~£75–£80/yr; Tresorit ~£10–£16/user/mo"
+        },
+        {
+          "tier": "Best-Value",
+          "toolId": "proton-drive",
+          "name": "Proton Drive (or BorgBase for Technical Users)",
+          "summary": "Swiss E2E encrypted storage bundling cleanly with Proton Pass; BorgBase provides rock-bottom £/TB encrypted Borg/Restic repos.",
+          "ukPrice": "£0 Free tier / ~£2–£8/mo"
+        },
+        {
+          "tier": "Free / Built-In",
+          "toolId": "local-usb",
+          "name": "Encrypted External USB Drive (BitLocker / FileVault)",
+          "summary": "Unplugging an encrypted USB drive physically air-gaps your files from ransomware for a one-off ~£40 hardware cost.",
+          "ukPrice": "~£40 one-off (no subscription)"
+        }
+      ]
+    },
+    {
+      "id": "cyber-essentials-sme",
+      "name": "UK SME Cyber Essentials Routes",
+      "primaryEvidence": "GOV.UK Cyber Essentials Funding Package (3 Nov 2026), NCSC v3.3 / IASME Danzell (27 Apr 2026)",
+      "ladder": [
+        {
+          "tier": "Best-in-Class",
+          "toolId": "cybersmart",
+          "name": "CyberSmart (or Naq Cyber for ISO/DSPT)",
+          "summary": "UK-built guided Cyber Essentials plus automated continuous endpoint compliance checks and bundled insurance — ideal for time-poor 10–50 staff SMEs.",
+          "ukPrice": "~£500–£1,500+/yr"
+        },
+        {
+          "tier": "Best-Value",
+          "toolId": "independent-uk-cb",
+          "name": "Independent UK IASME Certification Body",
+          "summary": "Human UK assessor pre-checks your Danzell answers before formal submission and handles Cyber Essentials Plus audits cleanly.",
+          "ukPrice": "£320–£600 + VAT (plus optional prep support)"
+        },
+        {
+          "tier": "Free / Built-In",
+          "toolId": "iasme-direct",
+          "name": "IASME Direct (via First Step Fund / Suppliers Grant)",
+          "summary": "Official NCSC delivery partner. Eligible UK SMEs pay £80–£125 + VAT (75% off until 31 Mar 2027) or £0 via the Suppliers Grant (to Mar 2029).",
+          "ukPrice": "£0 (Suppliers Grant) or £80–£125 + VAT (First Step)"
+        }
+      ]
+    }
+  ]
+}

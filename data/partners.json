@@ -1,0 +1,240 @@
+{
+  "lastUpdated": "2026-12-23",
+  "note": "All outbound vendor URLs live here. Flip isAffiliate to true and update url once partner approval is live; builder automatically adds rel='sponsored noopener noreferrer'.",
+  "partners": {
+    "1password": {
+      "name": "1Password",
+      "category": "password-managers",
+      "tier": "best-in-class",
+      "url": "https://1password.com/",
+      "isAffiliate": false,
+      "affiliateNetwork": "CJ Affiliate (25% Yr 1, 45d cookie)",
+      "priceUk": "~£2.40–£3/mo personal; ~£6.40/user/mo Business"
+    },
+    "bitwarden": {
+      "name": "Bitwarden",
+      "category": "password-managers",
+      "tier": "best-value",
+      "url": "https://bitwarden.com/",
+      "isAffiliate": false,
+      "affiliateNetwork": "None (consumer); B2B Partner Program only",
+      "priceUk": "£0 Free / ~£10–£16/yr Premium / ~$4/user/mo Teams"
+    },
+    "proton-pass": {
+      "name": "Proton Pass",
+      "category": "password-managers",
+      "tier": "alternative",
+      "url": "https://proton.me/pass",
+      "isAffiliate": false,
+      "affiliateNetwork": "Proton Partners (40% Yr 1 + 30% recurring)",
+      "priceUk": "£0 Free / ~£2–£4/mo Plus"
+    },
+    "keepassxc": {
+      "name": "KeePassXC",
+      "category": "password-managers",
+      "tier": "free",
+      "url": "https://keepassxc.org/",
+      "isAffiliate": false,
+      "affiliateNetwork": "None (community open-source)",
+      "priceUk": "£0 Forever"
+    },
+    "dashlane": {
+      "name": "Dashlane",
+      "category": "password-managers",
+      "tier": "reviewed-not-top-3",
+      "url": "https://www.dashlane.com/",
+      "isAffiliate": false,
+      "affiliateNetwork": "Consumer affiliate closed (Oct 2026)",
+      "priceUk": "No free tier; paid plans from ~£4–£6/mo"
+    },
+    "huntress": {
+      "name": "Huntress",
+      "category": "endpoint-av",
+      "tier": "best-in-class-sme",
+      "url": "https://www.huntress.com/",
+      "isAffiliate": false,
+      "affiliateNetwork": "B2B MSP/Partner Program",
+      "priceUk": "~£3–£5/endpoint/mo via MSP"
+    },
+    "eset": {
+      "name": "ESET UK",
+      "category": "endpoint-av",
+      "tier": "best-in-class",
+      "url": "https://www.eset.com/uk/",
+      "isAffiliate": false,
+      "affiliateNetwork": "ESET UK via CJ Affiliate (up to 30%, 45d cookie)",
+      "priceUk": "~£35–£50/yr (1–3 devices); PROTECT SME quoted"
+    },
+    "bitdefender": {
+      "name": "Bitdefender",
+      "category": "endpoint-av",
+      "tier": "best-value",
+      "url": "https://www.bitdefender.co.uk/",
+      "isAffiliate": false,
+      "affiliateNetwork": "Bitdefender Affiliate (Impact/Awin)",
+      "priceUk": "~£25–£40/yr intro; GravityZone SME"
+    },
+    "f-secure": {
+      "name": "F-Secure",
+      "category": "endpoint-av",
+      "tier": "alternative",
+      "url": "https://www.f-secure.com/gb-en",
+      "isAffiliate": false,
+      "affiliateNetwork": "Cleverbridge / Partnerize (up to 30%)",
+      "priceUk": "~£40–£60/yr"
+    },
+    "microsoft-defender": {
+      "name": "Microsoft Defender",
+      "category": "endpoint-av",
+      "tier": "free",
+      "url": "https://www.microsoft.com/en-gb/windows/comprehensive-security",
+      "isAffiliate": false,
+      "affiliateNetwork": "None (built into Windows 11)",
+      "priceUk": "£0 (built into Windows 11)"
+    },
+    "nextdns": {
+      "name": "NextDNS",
+      "category": "dns-phishing",
+      "tier": "best-in-class",
+      "url": "https://nextdns.io/",
+      "isAffiliate": false,
+      "affiliateNetwork": "Direct self-serve (30% for 12 months)",
+      "priceUk": "£0 Free (300k queries/mo) / £17.90/yr Pro"
+    },
+    "control-d": {
+      "name": "Control D",
+      "category": "dns-phishing",
+      "tier": "best-value",
+      "url": "https://controld.com/",
+      "isAffiliate": false,
+      "affiliateNetwork": "Direct B2B enquiry only",
+      "priceUk": "~£16–£32/yr"
+    },
+    "cloudflare-1112": {
+      "name": "Cloudflare 1.1.1.2",
+      "category": "dns-phishing",
+      "tier": "free",
+      "url": "https://developers.cloudflare.com/1.1.1.1/setup/",
+      "isAffiliate": false,
+      "affiliateNetwork": "None (free public resolver)",
+      "priceUk": "£0 Forever"
+    },
+    "quad9": {
+      "name": "Quad9 (9.9.9.9)",
+      "category": "dns-phishing",
+      "tier": "free",
+      "url": "https://www.quad9.net/",
+      "isAffiliate": false,
+      "affiliateNetwork": "None (Swiss non-profit)",
+      "priceUk": "£0 Forever"
+    },
+    "yubikey": {
+      "name": "YubiKey (Yubico)",
+      "category": "hardware-2fa",
+      "tier": "best-in-class",
+      "url": "https://www.yubico.com/",
+      "isAffiliate": false,
+      "affiliateNetwork": "Yubico Affiliate (10%, 7d cookie)",
+      "priceUk": "~£25–£60/key (buy 2: primary + backup)"
+    },
+    "nitrokey": {
+      "name": "Nitrokey",
+      "category": "hardware-2fa",
+      "tier": "alternative",
+      "url": "https://www.nitrokey.com/",
+      "isAffiliate": false,
+      "affiliateNetwork": "Direct Nitrokey Affiliate (10%)",
+      "priceUk": "~£25–£55/key"
+    },
+    "token2": {
+      "name": "Token2",
+      "category": "hardware-2fa",
+      "tier": "best-value",
+      "url": "https://www.token2.com/",
+      "isAffiliate": false,
+      "affiliateNetwork": "Reseller/Distributor only",
+      "priceUk": "~£12–£20/key"
+    },
+    "backblaze": {
+      "name": "Backblaze",
+      "category": "encrypted-backup",
+      "tier": "best-in-class",
+      "url": "https://www.backblaze.com/",
+      "isAffiliate": false,
+      "affiliateNetwork": "Backblaze Affiliate (10% recurring, 30d cookie)",
+      "priceUk": "~£75–£80/yr ($99/yr) Personal; B2 pay-as-you-go"
+    },
+    "tresorit": {
+      "name": "Tresorit",
+      "category": "encrypted-backup",
+      "tier": "best-in-class-sme",
+      "url": "https://tresorit.com/",
+      "isAffiliate": false,
+      "affiliateNetwork": "Direct Referral Partner Program",
+      "priceUk": "~£10–£16/user/mo SME"
+    },
+    "proton-drive": {
+      "name": "Proton Drive",
+      "category": "encrypted-backup",
+      "tier": "best-value",
+      "url": "https://proton.me/drive",
+      "isAffiliate": false,
+      "affiliateNetwork": "Proton Partners (30% recurring)",
+      "priceUk": "£0 (5 GB) / ~£3.50–£8/mo"
+    },
+    "borgbase": {
+      "name": "BorgBase",
+      "category": "encrypted-backup",
+      "tier": "alternative",
+      "url": "https://www.borgbase.com/",
+      "isAffiliate": false,
+      "affiliateNetwork": "None",
+      "priceUk": "£0 (10 GB) / ~£2–£6/mo"
+    },
+    "cybersmart": {
+      "name": "CyberSmart",
+      "category": "cyber-essentials-sme",
+      "tier": "best-in-class",
+      "url": "https://cybersmart.co.uk/",
+      "isAffiliate": false,
+      "affiliateNetwork": "CyberSmart Alliance / Reditus (20% recurring 12 mo)",
+      "priceUk": "~£500–£1,500+/yr SME bundle"
+    },
+    "naq-cyber": {
+      "name": "Naq Cyber",
+      "category": "cyber-essentials-sme",
+      "tier": "alternative",
+      "url": "https://www.naqcyber.com/",
+      "isAffiliate": false,
+      "affiliateNetwork": "Partner Programme",
+      "priceUk": "B2B quote (CE + ISO 27001 / NHS DSPT)"
+    },
+    "iasme-direct": {
+      "name": "IASME Direct (Official NCSC Delivery Partner)",
+      "category": "cyber-essentials-sme",
+      "tier": "free",
+      "url": "https://iasme.co.uk/cyber-essentials/",
+      "isAffiliate": false,
+      "affiliateNetwork": "None (£0 commission — lowest official route)",
+      "priceUk": "£80–£125 + VAT (First Step Fund) or £320–£600 + VAT standard"
+    },
+    "google-workspace": {
+      "name": "Google Workspace UK",
+      "category": "sme-workspace",
+      "tier": "best-value",
+      "url": "https://workspace.google.com/intl/en_uk/",
+      "isAffiliate": false,
+      "affiliateNetwork": "CJ Affiliate (£6/£12/£17 per user)",
+      "priceUk": "From ~£5.90–£11.80/user/mo + VAT"
+    },
+    "microsoft-365": {
+      "name": "Microsoft 365 Business Premium",
+      "category": "sme-workspace",
+      "tier": "best-in-class",
+      "url": "https://www.microsoft.com/en-gb/microsoft-365/business/microsoft-365-business-premium",
+      "isAffiliate": false,
+      "affiliateNetwork": "None (official Microsoft UK)",
+      "priceUk": "~£18.10/user/mo + VAT (includes Defender for Business & Intune)"
+    }
+  }
+}

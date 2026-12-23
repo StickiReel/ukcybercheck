@@ -1,0 +1,12 @@
+{
+  "name": "ukcybercheck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "UK Cyber Check — Independent UK Cyber Security Guide & Calculators (80% UK SME / 20% UK Household)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test-site.mjs",
+    "verify-sources": "node ../uk-cyber-lab-data/scripts/verify-sources.mjs"
+  }
+}
