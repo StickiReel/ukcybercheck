@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.2.0",
   "site": "https://ukcybercheck.co.uk",
   "lastVerified": "2026-12-23",
   "currency": "GBP",
@@ -18,24 +18,29 @@
     ],
     "primarySources": [
       {
-        "name": "SE Labs Endpoint Security Home & Enterprise Q3 2026",
+        "name": "SE Labs Enterprise Endpoint Security Q3 2026 (07/2026–09/2026)",
         "published": "2026-11-12",
-        "url": "https://selabs.uk/reports/"
+        "url": "https://selabs.uk/reports/endpoint-security-eps-enterprise-2026-q3/"
       },
       {
-        "name": "AV-TEST Windows 11 Home Security Test",
+        "name": "SE Labs Home Anti-Malware Protection Q3 2026 (07/2026–09/2026)",
+        "published": "2026-11-12",
+        "url": "https://www.amtso.org/tests/se-labs-q3-2026-endpoint-protection-consumer/"
+      },
+      {
+        "name": "AV-TEST Windows 11 Home Security Test (Sept–Oct 2026)",
         "published": "2026-10-31",
         "url": "https://www.av-test.org/en/antivirus/home-windows/"
       },
       {
         "name": "AV-Comparatives Business Security Test (Aug–Nov 2026)",
         "published": "2026-12-15",
-        "url": "https://www.av-comparatives.org/enterprise/"
+        "url": "https://av-comparatives.org/business-security-test-august-november-2026/"
       },
       {
-        "name": "ETH Zurich Zero-Knowledge Password Manager Study",
+        "name": "ETH Zurich & USI Zero-Knowledge Password Manager Study (zkae.io)",
         "published": "2026-02-16",
-        "url": "https://ethz.ch/en.html"
+        "url": "https://zkae.io/"
       },
       {
         "name": "Cure53 Public Security Audits (Bitwarden, Proton)",
@@ -48,14 +53,19 @@
         "url": "https://arxiv.org/abs/2612.34034"
       },
       {
-        "name": "GOV.UK Cyber Essentials Funding Package",
+        "name": "GOV.UK Cyber Essentials Funding Package (First Step Fund & Suppliers Grant)",
         "published": "2026-11-03",
-        "url": "https://www.gov.uk/government/publications/cyber-essentials-funding-package"
+        "url": "https://www.gov.uk/government/publications/cyber-essentials-funding-package/cyber-essentials-funding-package"
       },
       {
-        "name": "NCSC Requirements for IT Infrastructure v3.3 & IASME Danzell",
+        "name": "NCSC Cyber Essentials Overview (Requirements v3.3 & IASME Danzell)",
         "published": "2026-04-27",
         "url": "https://www.ncsc.gov.uk/cyberessentials/overview"
+      },
+      {
+        "name": "Report Fraud (City of London Police — replaced Action Fraud on 4 Dec 2025)",
+        "published": "2025-12-04",
+        "url": "https://www.reportfraud.police.uk/"
       }
     ]
   },
@@ -200,7 +210,7 @@
     {
       "id": "password-managers",
       "name": "Password Managers",
-      "primaryEvidence": "Cure53 audits, ETH Zurich Feb 2026 zero-knowledge study, open-source code verifiability",
+      "primaryEvidence": "Cure53 public audits; ETH Zurich & USI Feb 2026 study (zkae.io: 31 malicious-server attacks across Bitwarden, LastPass, Dashlane & 1Password; authors advise continuing to use password managers while tracking vendor fixes)",
       "ladder": [
         {
           "tier": "Best-in-Class",
@@ -213,8 +223,8 @@
           "tier": "Best-Value",
           "toolId": "bitwarden",
           "name": "Bitwarden",
-          "summary": "Fully open-source, Cure53-audited, EU data residency option, unbeatable Teams value (~$4/user/mo) and generous Free tier.",
-          "ukPrice": "£0 Free / ~£10–£16/yr Premium"
+          "summary": "Fully open-source, Cure53-audited, with an EU hosting option and a generous Free tier. Teams plans are billed in US dollars (~$4/user/mo).",
+          "ukPrice": "£0 Free / ~£10–£16/yr Personal (Teams priced in USD: ~$4/user/mo)"
         },
         {
           "tier": "Free / Built-In",
@@ -237,18 +247,23 @@
           "name": "Dashlane",
           "verdict": "Safe for existing users to keep (AES-256 + Argon2d, zero breaches, patched ETH Zurich Feb 2026 promptly), but misses our Top 3 for newcomers: closed-source, discontinued Free tier, pricier with bundled Hotspot Shield VPN bloat, and no 128-bit Secret Key."
         }
-      ]
+      ],
+      "labNotes": {
+        "ethZurichStudyUrl": "https://zkae.io/",
+        "scope": "4 cloud password managers (Bitwarden, LastPass, Dashlane, 1Password), 31 distinct malicious-server attacks",
+        "authorGuidance": "Do not stop using password managers; all attacks presume a malicious or compromised server. Track vendor remediation links on zkae.io."
+      }
     },
     {
       "id": "endpoint-av",
       "name": "Endpoint Security & Antivirus",
-      "primaryEvidence": "SE Labs Q3 2026 (12 Nov 2026), AV-TEST Windows 11 Home (Oct 2026), AV-Comparatives Business (15 Dec 2026)",
+      "primaryEvidence": "SE Labs Enterprise Q3 2026 & Home Q3 2026 (12 Nov 2026), AV-TEST Windows 11 Home (Oct 2026: 18/18 Top Product for Bitdefender, ESET, F-Secure, Defender), AV-Comparatives Business (15 Dec 2026)",
       "ladder": [
         {
           "tier": "Best-in-Class",
           "toolId": "eset",
           "name": "ESET (Home / PROTECT) & Huntress (SME MDR)",
-          "summary": "ESET scored 100% Total Accuracy (AAA) at SE Labs Q3 2026 with tiny footprint and zero scareware; Huntress adds 24/7 human-backed MDR for UK SMEs.",
+          "summary": "ESET scored 6/6/6 (18/18 Top Product) in AV-TEST Oct 2026 and is evaluated in SE Labs Enterprise Q3 2026 with a tiny footprint and zero scareware; Huntress adds 24/7 human-backed MDR for UK SMEs.",
           "ukPrice": "ESET ~£35–£50/yr; Huntress ~£3–£5/endpoint/mo"
         },
         {
@@ -262,39 +277,58 @@
           "tier": "Free / Built-In",
           "toolId": "microsoft-defender",
           "name": "Microsoft Defender (Windows 11 Built-In)",
-          "summary": "Certified by AV-TEST and AV-Comparatives. Most careful UK home Windows users do not need to pay for third-party antivirus.",
+          "summary": "Scored 99% Total Accuracy (AAA: 97% Protection, 100% Legitimate) in SE Labs Home Q3 2026 and 6/6/6 in AV-TEST Oct 2026. Most careful UK home Windows users do not need paid antivirus.",
           "ukPrice": "£0 (built-in)"
         }
       ],
-      "hypeWarning": "In SE Labs Q3 2026 (12 Nov 2026), heavily marketed TotalAV Premium, Scanguard, and Malwarebytes Premium all dropped to AA while ESET and Sophos hit 100% AAA."
+      "hypeWarning": "In SE Labs Home Q3 2026 (published 12 Nov 2026), TotalAV Antivirus Plus scored 93% AA (81% Protection, 100% Legitimate), Scanguard Premium 94% AA (83% Protection), and Malwarebytes 94% AA (98% Protection, 92% Legitimate — false-positive dip), while free built-in Windows Defender scored 99% AAA (97% Protection, 100% Legitimate). TotalAV scored 6/6/6 in AV-TEST Oct 2026, so we exclude it transparently for its SE Labs 81% protection score and aggressive upsell/renewal practices.",
+      "labNotes": {
+        "seLabsEnterpriseQ3_2026": "Tested 7 enterprise products including ESET Endpoint Security, CrowdStrike Falcon, Microsoft Defender Antivirus (enterprise), and Sophos Intercept X.",
+        "seLabsHomeQ3_2026": {
+          "note": "ESET was not in the Home Q3 2026 run (Enterprise only). 11 home products tested.",
+          "windowsDefender": "99% Total Accuracy (AAA — 97% Protection, 100% Legitimate)",
+          "malwarebytes": "94% Total Accuracy (AA — 98% Protection, 92% Legitimate; false-positive dip, not weak detection)",
+          "scanguardPremium": "94% Total Accuracy (AA — 83% Protection, 100% Legitimate)",
+          "totalAvAntivirusPlus": "93% Total Accuracy (AA — 81% Protection, 100% Legitimate)"
+        },
+        "avTestHomeOct2026": "6/6/6 (18/18 Top Product) for Bitdefender Total Security 27.0, ESET Security Ultimate 19.2, F-Secure Total 26.8/26.9, Microsoft Defender 4.18, and TotalAV 6.8/6.7.",
+        "totalAvExclusionRationale": "Excluded despite AV-TEST 6/6/6 because SE Labs Home Q3 2026 measured 81% protection accuracy on TotalAV Antivirus Plus alongside aggressive upsell and auto-renewal billing practices."
+      }
     },
     {
       "id": "dns-phishing",
       "name": "DNS & Phishing Blocking",
-      "primaryEvidence": "arXiv:2612.34034 (21 Dec 2026, 9,646 fresh phishing domains across OpenPhish & CERT Polska)",
+      "primaryEvidence": "arXiv:2612.34034 (21 Dec 2026, Abhijeet Apsunde: 9,646 fresh phishing domains across OpenPhish & CERT Polska, 27 Nov–4 Dec 2026, 3 vantages)",
       "ladder": [
         {
           "tier": "Best-in-Class",
           "toolId": "nextdns",
           "name": "NextDNS",
-          "summary": "Enable Hagezi TIF blocklist (81% blocked at 24h, 0.2–0.9% false positives) plus newly-registered-domain blocking across routers, phones, and laptops.",
-          "ukPrice": "£0 Free (300k/mo) / £17.90/yr Pro"
+          "summary": "Enable Hagezi TIF blocklist (81% blocked at 24h on independent OpenPhish, 0.2–0.9% popular-domain false positives) plus newly-registered-domain blocking across routers, phones, and laptops.",
+          "ukPrice": "£0 Free (300k queries/mo) / £17.90/yr Pro (personal) / $19.90/mo (~£16/mo) Business per 50 staff"
         },
         {
           "tier": "Best-Value",
           "toolId": "control-d",
           "name": "Control D",
           "summary": "Engineering-led custom DNS with Hagezi lists and flexible routing profiles for power users and small offices.",
-          "ukPrice": "~£16–£32/yr"
+          "ukPrice": "Personal: $30/yr (~£24/yr) Some Control or $60/yr (~£48/yr) Full Control; SMB Business: $2/endpoint/mo (~£1.60/endpoint/mo)"
         },
         {
           "tier": "Free / Built-In",
           "toolId": "cloudflare-1112",
           "name": "Cloudflare 1.1.1.2 / Quad9 (9.9.9.9)",
-          "summary": "Zero-account protection in 2 minutes. Cloudflare 1.1.1.2 led OpenPhish (70% at 1h); Swiss non-profit Quad9 led CERT Polska (88% at 6h).",
+          "summary": "Zero-account protection in 2 minutes. Cloudflare 1.1.1.2 led independent OpenPhish (70% vs 12% at 1h; 69% vs 18% at 168h; 97% vs 8% on shared-hosting phishing); Quad9 led the CERT Polska-heavy pooled test at 6h (88% vs 19%).",
           "ukPrice": "£0 Forever"
         }
-      ]
+      ],
+      "labNotes": {
+        "paperUrl": "https://arxiv.org/abs/2612.34034",
+        "pooledSample": "Quad9 88% vs Cloudflare 1.1.1.2 19% at 6h (82% of live sample came from CERT Polska, which Quad9 ingests within hours); tied at 24h (93% vs 94%); Cloudflare 95% vs Quad9 86% at 168h.",
+        "independentOpenPhish": "Cloudflare 1.1.1.2 led 70% vs 12% at 1h and 69% vs 18% at 168h (Quad9 blocks lapsed within days); Hagezi TIF alone reached 81% at 24h.",
+        "sharedHostingPhishing": "Cloudflare 1.1.1.2 blocked 97% vs Quad9 8%.",
+        "falsePositives": "0.2–0.9% on popular domains for malware filters; 4.6% for ad-oriented Hagezi PRO++."
+      }
     },
     {
       "id": "hardware-2fa",
@@ -380,5 +414,6 @@
         }
       ]
     }
-  ]
+  ],
+  "contactEmail": "hello@ukcybercheck.co.uk"
 }

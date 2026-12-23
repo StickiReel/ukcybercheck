@@ -198,4 +198,97 @@ await test("sitemap.xml, robots.txt, llms.txt, and _headers are valid and use ca
   assert.ok(headers.includes("Content-Security-Policy:") && headers.includes("/embed/widget.html"));
 });
 
+// 5. Pass 1 data, math, sync, Report Fraud, and firewall assertions
+await test("SME triage keeps £0 built-in tooling floor separate from optional Cyber Essentials fee", () => {
+  const microFree = buildSecurityTriage({ profile: "sme-micro", devices: "mixed", budget: "free" });
+  assert.equal(microFree.freeToolingFloorMonthlyGbp, 0);
+  assert.equal(microFree.freeFloorMonthlyGbp, 0);
+  assert.equal(microFree.ceCertMinAnnualGbp, 80);
+  const smallFree = buildSecurityTriage({ profile: "sme-small", devices: "mixed", budget: "free" });
+  assert.equal(smallFree.freeToolingFloorMonthlyGbp, 0);
+  assert.equal(smallFree.freeFloorMonthlyGbp, 0);
+  assert.equal(smallFree.ceCertMinAnnualGbp, 110);
+});
+
+await test("Report Fraud URL used (zero stale actionfraud.police.uk links)", () => {
+  const breachPage = htmlContents.find((h) => h.file.includes("/tools/breach-checklist/"));
+  assert.ok(breachPage, "Breach checklist page missing");
+  assert.ok(breachPage.content.includes("https://www.reportfraud.police.uk/"), "Missing Report Fraud URL");
+  for (const { file, content } of htmlContents) {
+    assert.ok(!content.includes("actionfraud.police.uk"), `Stale actionfraud.police.uk link found in ${file}`);
+  }
+});
+
+await test("uk-cyber-lab-index.json is synced identically with /workspace/uk-cyber-lab-data and uses verified primary deep links", async () => {
+  const siteJsonRaw = await readFile(join(rootDir, "data", "uk-cyber-lab-index.json"), "utf8");
+  const dataRepoRaw = await readFile("/workspace/uk-cyber-lab-data/uk-cyber-lab-index.json", "utf8");
+  assert.equal(siteJsonRaw, dataRepoRaw, "uk-cyber-lab-index.json out of sync with /workspace/uk-cyber-lab-data");
+  const sourceUrls = labJson.editorialPolicy.primarySources.map((s) => s.url);
+  assert.ok(sourceUrls.includes("https://zkae.io/"), "Missing ETH Zurich zkae.io direct link");
+  assert.ok(sourceUrls.includes("https://arxiv.org/abs/2612.34034"), "Missing arXiv:2612.34034 direct link");
+  assert.ok(sourceUrls.includes("https://selabs.uk/reports/endpoint-security-eps-enterprise-2026-q3/"), "Missing SE Labs Enterprise Q3 2026 link");
+  assert.ok(sourceUrls.includes("https://av-comparatives.org/business-security-test-august-november-2026/"), "Missing AV-Comparatives Business 2026 link");
+  assert.ok(sourceUrls.includes("https://www.reportfraud.police.uk/"), "Missing Report Fraud link");
+  const endpointCat = labJson.categories.find((c) => c.id === "endpoint-av");
+  assert.ok(endpointCat?.labNotes?.seLabsHomeQ3_2026?.totalAvAntivirusPlus?.includes("81%"), "Missing SE Labs Home Q3 2026 TotalAV Antivirus Plus 81% note");
+});
+
+await test("Strict firewall: zero forbidden cross-venture or personal/bot mentions in output", () => {
+  const forbidden = ["billmystack", "ricki", "grok bot", "kevin"];
+  for (const { file, content } of htmlContents) {
+    const low = content.toLowerCase();
+    for (const term of forbidden) {
+      assert.ok(!low.includes(term), `Firewall violation '${term}' in ${file}`);
+    }
+  }
+});
+
+
+await test("Zero leaked internal phrasing ('slop' or '80% UK SME') across all HTML pages", () => {
+  for (const { file, content } of htmlContents) {
+    assert.ok(!/\bslop\b/i.test(content), `Banned word 'slop' found in ${file}`);
+    assert.ok(!/80%\s*UK\s*SME/i.test(content), `Internal '80% UK SME' leak found in ${file}`);
+  }
+});
+
+await test("Zero inline style attributes on any generated HTML page (excluding escaped embed code snippet)", () => {
+  for (const { file, content } of htmlContents) {
+    const withoutPre = content.replace(/<pre[\s\S]*?<\/pre>/gi, "");
+    assert.ok(!/\sstyle="/i.test(withoutPre), `Inline style="..." attribute found in ${file}`);
+  }
+});
+
+await test("Strict heading semantics (every canonical page has h1 and at least one h2) and canonical link on every HTML file", () => {
+  for (const { file, content } of htmlContents) {
+    assert.ok(/<link rel="canonical"/i.test(content), `Missing canonical link in ${file}`);
+    assert.ok(/<h1\b/i.test(content), `Missing <h1> in ${file}`);
+    if (!file.endsWith("widget.html")) {
+      assert.ok(/<h2\b/i.test(content), `Missing <h2> (skipped heading hierarchy) in ${file}`);
+    }
+  }
+});
+
+await test("NextDNS & Control D personal vs business pricing math is consistent in calc-core.mjs", () => {
+  const homeBest = buildSecurityTriage({ profile: "household", devices: "mixed", budget: "best" });
+  const homeDns = homeBest.layers.find((l) => l.category.includes("DNS"));
+  assert.equal(homeDns.options.best.monthlyGbp, 1.5, "Household NextDNS Pro should be £1.50/mo equiv (£17.90/yr)");
+  assert.equal(homeDns.options.value.monthlyGbp, 2, "Household Control D Some Control should be £2/mo equiv ($30/yr)");
+
+  const microSme = buildSecurityTriage({ profile: "sme-micro", devices: "mixed", budget: "value" });
+  const microDns = microSme.layers.find((l) => l.category.includes("DNS"));
+  assert.equal(microDns.options.best.monthlyGbp, 16, "SME NextDNS Business should be £16/mo ($19.90/mo per 50 staff)");
+  assert.equal(microDns.options.value.monthlyGbp, 8, "5-seat SME Control D SMB should be £8/mo (£1.60 x 5)");
+
+  const smallSme = buildSecurityTriage({ profile: "sme-small", devices: "mixed", budget: "value" });
+  const smallDns = smallSme.layers.find((l) => l.category.includes("DNS"));
+  assert.equal(smallDns.options.value.monthlyGbp, 32, "20-seat SME Control D SMB should be £32/mo (£1.60 x 20)");
+});
+
+await test("Cyber Essentials v3.3 Danzell guide matches exact 10 checks in data (no 12-traps mismatch)", () => {
+  const danzell = htmlContents.find((h) => h.file.includes("cyber-essentials-v3-3-danzell"));
+  assert.ok(danzell, "Danzell guide missing");
+  assert.ok(danzell.content.includes("10 readiness checks"), "Danzell guide should state 10 readiness checks");
+  assert.ok(!danzell.content.includes("12 Automatic-Fail"), "Old 12-traps mismatch still present");
+});
+
 console.log(`ALL TESTS PASSED: ${passed} / ${passed} checks green (${htmlFiles.length} HTML files, ${allFiles.length} total output files).`);

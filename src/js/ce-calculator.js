@@ -6,38 +6,35 @@ function fmtGbp(n) {
 
 function initCeCalculator(root) {
   if (!root) return;
-
-  const params = new URLSearchParams(window.location.search);
   const state = {
-    size: ["micro", "small", "medium", "large"].includes(params.get("size")) ? params.get("size") : "micro",
-    heldCeLast4Years: params.get("ce4") === "yes",
-    pledgeNominee: params.get("pledge") === "yes",
-    needPlus: params.get("plus") === "yes",
-    checkedIds: params.has("checks")
-      ? params.get("checks").split(",").filter(Boolean)
-      : ["mfa_cloud", "supported_os", "auto_updates", "malware_protection"],
+    size: "micro",
+    heldCeLast4Years: false,
+    pledgeNominee: false,
+    needPlus: false,
+    checkedIds: new Set(["mfa_cloud", "supported_os", "auto_updates", "malware_protection"]),
   };
 
-  const checksContainer = root.querySelector("[data-ce-checks]");
-  if (checksContainer) {
-    checksContainer.innerHTML = V33_CHECKS.map((c) => {
-      const checked = state.checkedIds.includes(c.id);
-      return `<label class="check-item ${checked ? "checked" : ""}" data-check-wrap="${c.id}">
-        <input type="checkbox" value="${c.id}" ${checked ? "checked" : ""} />
-        <span><strong>${c.autoFail ? "[Auto-fail rule] " : ""}</strong>${c.label}</span>
+  const checksWrap = root.querySelector("[data-ce-checks]");
+  if (checksWrap) {
+    checksWrap.innerHTML = V33_CHECKS.map((c) => {
+      const checked = state.checkedIds.has(c.id);
+      return `<label class="check-item ${checked ? "checked" : ""}">
+        <input type="checkbox" data-ce-check="${c.id}" ${checked ? "checked" : ""} />
+        <span>
+          <span class="check-title">${c.autoFail ? '<span class="check-tag">Auto-fail</span>' : ""}${c.label}</span>
+          <span class="check-help">${c.plainHelp}</span>
+        </span>
       </label>`;
     }).join("");
 
-    checksContainer.addEventListener("change", (e) => {
-      if (e.target.type !== "checkbox") return;
-      const id = e.target.value;
-      if (e.target.checked) {
-        if (!state.checkedIds.includes(id)) state.checkedIds.push(id);
-      } else {
-        state.checkedIds = state.checkedIds.filter((x) => x !== id);
-      }
-      e.target.closest(".check-item")?.classList.toggle("checked", e.target.checked);
-      render();
+    checksWrap.querySelectorAll("[data-ce-check]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const id = cb.getAttribute("data-ce-check");
+        if (cb.checked) state.checkedIds.add(id);
+        else state.checkedIds.delete(id);
+        cb.closest(".check-item")?.classList.toggle("checked", cb.checked);
+        render();
+      });
     });
   }
 
@@ -51,34 +48,26 @@ function initCeCalculator(root) {
   root.querySelectorAll("[data-ce-toggle]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.getAttribute("data-ce-toggle");
-      const val = btn.getAttribute("data-val") === "yes";
-      state[key] = val;
+      state[key] = btn.getAttribute("data-val") === "yes";
       render();
     });
   });
 
-  const shareBtn = root.querySelector("[data-ce-share]");
-  if (shareBtn) {
-    shareBtn.addEventListener("click", async () => {
-      const url = new URL(window.location.href);
-      url.searchParams.set("size", state.size);
-      url.searchParams.set("ce4", state.heldCeLast4Years ? "yes" : "no");
-      url.searchParams.set("pledge", state.pledgeNominee ? "yes" : "no");
-      url.searchParams.set("plus", state.needPlus ? "yes" : "no");
-      url.searchParams.set("checks", state.checkedIds.join(","));
-      window.history.replaceState({}, "", url.toString());
-      try {
-        await navigator.clipboard.writeText(url.toString());
-        shareBtn.textContent = "Link copied!";
-        setTimeout(() => (shareBtn.textContent = "Copy shareable link"), 2000);
-      } catch {
-        shareBtn.textContent = "URL updated in address bar";
-        setTimeout(() => (shareBtn.textContent = "Copy shareable link"), 2000);
+  root.querySelectorAll("[data-ce-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = btn.getAttribute("data-ce-preset");
+      if (p === "micro-first") {
+        state.size = "micro"; state.heldCeLast4Years = false; state.pledgeNominee = false; state.needPlus = false;
+      } else if (p === "small-nhs") {
+        state.size = "small"; state.heldCeLast4Years = false; state.pledgeNominee = false; state.needPlus = true;
+      } else if (p === "pledge-supplier") {
+        state.size = "small"; state.heldCeLast4Years = false; state.pledgeNominee = true; state.needPlus = false;
       }
+      render();
     });
-  }
+  });
 
-  function syncButtons() {
+  function render() {
     root.querySelectorAll("[data-ce-size]").forEach((btn) => {
       const active = btn.getAttribute("data-ce-size") === state.size;
       btn.classList.toggle("active", active);
@@ -86,52 +75,45 @@ function initCeCalculator(root) {
     });
     root.querySelectorAll("[data-ce-toggle]").forEach((btn) => {
       const key = btn.getAttribute("data-ce-toggle");
-      const val = btn.getAttribute("data-val") === "yes";
-      const active = state[key] === val;
+      const active = state[key] === (btn.getAttribute("data-val") === "yes");
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
-  }
 
-  function render() {
-    syncButtons();
-    const res = calculateCyberEssentials(state);
+    const r = calculateCyberEssentials({
+      size: state.size,
+      heldCeLast4Years: state.heldCeLast4Years,
+      pledgeNominee: state.pledgeNominee,
+      needPlus: state.needPlus,
+      checkedIds: [...state.checkedIds],
+    });
 
-    const set = (sel, text) => {
-      const el = root.querySelector(sel);
-      if (el) el.textContent = text;
-    };
+    const panel = root.querySelector("[data-ce-result]");
+    if (!panel) return;
 
-    set("[data-out-scheme]", res.schemeName);
-    set("[data-out-year1-ex]", fmtGbp(res.year1ExVat) + " + VAT");
-    set("[data-out-year1-inc]", fmtGbp(res.year1IncVat) + " inc. 20% VAT");
-    set("[data-out-funding-note]", res.fundingNote);
-    set("[data-out-savings]", res.savingsExVat > 0 ? `Save ${fmtGbp(res.savingsExVat)} + VAT (${res.scheme === "suppliers-grant" ? "100%" : "75%"} off)` : "Standard rate");
-    set("[data-out-renewal]", `${fmtGbp(res.year2RenewalExVat)} + VAT (${fmtGbp(res.year2RenewalIncVat)} inc. VAT)`);
-    set("[data-out-readiness-score]", `${res.passedCount} / ${res.totalChecks} checks met — ${res.readinessStatus}`);
+    const plusRows = r.needPlus
+      ? `<div class="stat-row"><span>Cyber Essentials Plus audit (typical)</span><span class="mono">${fmtGbp(r.plusMinExVat)}–${fmtGbp(r.plusMaxExVat)} + VAT</span></div>
+         <div class="stat-row"><span><strong>Combined Year 1 estimate</strong></span><span class="mono"><strong>${fmtGbp(r.totalMinExVat)}–${fmtGbp(r.totalMaxExVat)} + VAT</strong></span></div>`
+      : "";
 
-    const plusRow = root.querySelector("[data-out-plus-row]");
-    if (plusRow) {
-      plusRow.style.display = res.needPlus ? "flex" : "none";
-      set("[data-out-plus-range]", `${fmtGbp(res.plusMinExVat)}–${fmtGbp(res.plusMaxExVat)} + VAT (${fmtGbp(res.plusMinIncVat)}–${fmtGbp(res.plusMaxIncVat)} inc. VAT)`);
-    }
+    const readinessHtml = r.readyToSubmit
+      ? `<div class="callout callout-accent"><strong>No automatic-fail gaps ticked off as missing.</strong> All 7 mandatory v3.3 controls are ticked. Double-check your device list before submitting your Danzell form.</div>`
+      : `<div class="callout callout-warn"><strong>Fix ${r.missingAutoFails.length} automatic-fail ${r.missingAutoFails.length === 1 ? "item" : "items"} before paying:</strong><ul>${r.missingAutoFails.map((c) => `<li>${c.tip}</li>`).join("")}</ul></div>`;
 
-    const totalRow = root.querySelector("[data-out-total-row]");
-    if (totalRow) {
-      totalRow.style.display = res.needPlus ? "flex" : "none";
-      set("[data-out-total-range]", `${fmtGbp(res.totalMinExVat)}–${fmtGbp(res.totalMaxExVat)} + VAT`);
-    }
-
-    const flagsBox = root.querySelector("[data-out-flags]");
-    if (flagsBox) {
-      if (res.missingAutoFails.length === 0) {
-        flagsBox.className = "callout";
-        flagsBox.innerHTML = "<strong>v3.3 Danzell check:</strong> All 7 mandatory automatic-fail controls are ticked. You are in a strong position to submit via IASME Direct or a Certification Body.";
-      } else {
-        flagsBox.className = "callout callout-warn";
-        flagsBox.innerHTML = `<strong>Fix ${res.missingAutoFails.length} automatic-fail item${res.missingAutoFails.length === 1 ? "" : "s"} before paying:</strong><ul style="margin:6px 0 0 18px;padding:0;">${res.missingAutoFails.map((f) => `<li>${f.tip}</li>`).join("")}</ul>`;
-      }
-    }
+    panel.innerHTML = `
+      <div class="result-scheme">${r.schemeName}</div>
+      <div class="result-price">${r.year1ExVat === 0 ? "£0" : fmtGbp(r.year1ExVat) + " + VAT"}</div>
+      <div class="result-sub">${r.year1ExVat === 0 ? "Fully funded voucher (£0 inc. VAT)" : fmtGbp(r.year1IncVat) + " inc. 20% VAT"}</div>
+      <p class="small-note">${r.fundingNote}</p>
+      <div class="stat-list">
+        <div class="stat-row"><span>Government saving (Year 1)</span><span class="mono">${r.savingsExVat > 0 ? "Save " + fmtGbp(r.savingsExVat) + " + VAT" : "£0"}</span></div>
+        <div class="stat-row"><span>Year 2 renewal (standard fee)</span><span class="mono">${fmtGbp(r.year2RenewalExVat)} + VAT (${fmtGbp(r.year2RenewalIncVat)} inc. VAT)</span></div>
+        ${plusRows}
+        <div class="stat-row"><span>v3.3 Danzell readiness</span><span class="mono">${r.checksMet} / ${r.checksTotal} checks met</span></div>
+      </div>
+      ${readinessHtml}
+      <p class="small-note">Official IASME fee bands checked 23 December 2026. Fixing gaps before you apply avoids re-submission fees.</p>
+    `;
   }
 
   render();

@@ -18,7 +18,7 @@
       "url": "https://bitwarden.com/",
       "isAffiliate": false,
       "affiliateNetwork": "None (consumer); B2B Partner Program only",
-      "priceUk": "£0 Free / ~£10–£16/yr Premium / ~$4/user/mo Teams"
+      "priceUk": "£0 Free · ~£10–£16/yr Personal · Teams priced in USD (~$4/user/mo)"
     },
     "proton-pass": {
       "name": "Proton Pass",
@@ -69,7 +69,7 @@
       "name": "Bitdefender",
       "category": "endpoint-av",
       "tier": "best-value",
-      "url": "https://www.bitdefender.co.uk/",
+      "url": "https://www.bitdefender.com/en-gb/",
       "isAffiliate": false,
       "affiliateNetwork": "Bitdefender Affiliate (Impact/Awin)",
       "priceUk": "~£25–£40/yr intro; GravityZone SME"
@@ -99,7 +99,7 @@
       "url": "https://nextdns.io/",
       "isAffiliate": false,
       "affiliateNetwork": "Direct self-serve (30% for 12 months)",
-      "priceUk": "£0 Free (300k queries/mo) / £17.90/yr Pro"
+      "priceUk": "£0 Free (300k/mo) · £17.90/yr Personal Pro · $19.90/mo (~£16/mo) Business per 50 staff"
     },
     "control-d": {
       "name": "Control D",
@@ -108,7 +108,7 @@
       "url": "https://controld.com/",
       "isAffiliate": false,
       "affiliateNetwork": "Direct B2B enquiry only",
-      "priceUk": "~£16–£32/yr"
+      "priceUk": "Personal: $30–$60/yr (~£24–£48/yr) · Business SMB: $2/endpoint/mo (~£1.60/endpoint/mo)"
     },
     "cloudflare-1112": {
       "name": "Cloudflare 1.1.1.2",
@@ -123,7 +123,7 @@
       "name": "Quad9 (9.9.9.9)",
       "category": "dns-phishing",
       "tier": "free",
-      "url": "https://www.quad9.net/",
+      "url": "https://quad9.net/",
       "isAffiliate": false,
       "affiliateNetwork": "None (Swiss non-profit)",
       "priceUk": "£0 Forever"
@@ -235,6 +235,15 @@
       "isAffiliate": false,
       "affiliateNetwork": "None (official Microsoft UK)",
       "priceUk": "~£18.10/user/mo + VAT (includes Defender for Business & Intune)"
+    },
+    "proton-business": {
+      "name": "Proton Business Suite",
+      "category": "sme-workspace",
+      "tier": "alternative",
+      "url": "https://proton.me/business",
+      "isAffiliate": false,
+      "affiliateNetwork": "None (official Proton Business)",
+      "priceUk": "From ~£6–£11/user/mo (Swiss end-to-end encrypted email, Drive, Pass & VPN)"
     }
   }
 }

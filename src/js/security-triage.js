@@ -1,4 +1,4 @@
-import { buildSecurityTriage } from "./calc-core.mjs";
+import { TRIAGE_PRESETS, buildSecurityTriage } from "./calc-core.mjs";
 
 function fmtGbp(n) {
   return "£" + Number(n).toLocaleString("en-GB", { minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
@@ -22,6 +22,17 @@ function initTriage(root) {
     });
   });
 
+  root.querySelectorAll("[data-tr-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preset = TRIAGE_PRESETS[btn.getAttribute("data-tr-preset")];
+      if (!preset) return;
+      state.profile = preset.profile;
+      state.devices = preset.devices;
+      state.budget = preset.budget;
+      render();
+    });
+  });
+
   const shareBtn = root.querySelector("[data-tr-share]");
   if (shareBtn) {
     shareBtn.addEventListener("click", async () => {
@@ -32,10 +43,10 @@ function initTriage(root) {
       window.history.replaceState({}, "", url.toString());
       try {
         await navigator.clipboard.writeText(url.toString());
-        shareBtn.textContent = "Plan link copied!";
-        setTimeout(() => (shareBtn.textContent = "Copy shareable plan link"), 2000);
+        shareBtn.textContent = "Link copied";
+        setTimeout(() => (shareBtn.textContent = "Copy link to this plan"), 2200);
       } catch {
-        shareBtn.textContent = "URL updated in address bar";
+        shareBtn.textContent = "Link updated in address bar";
       }
     });
   }
@@ -56,8 +67,19 @@ function initTriage(root) {
     const summaryEl = root.querySelector("[data-tr-summary]");
     if (summaryEl) {
       summaryEl.innerHTML = `
-        <div class="stat-row"><span><strong>Recommended stack estimate</strong> (${plan.seats} ${plan.seats === 1 ? "person" : "staff"})</span><span class="mono"><strong>${fmtGbp(plan.recommendedMonthlyGbp)}/mo</strong> (${fmtGbp(plan.recommendedAnnualGbp)}/yr)</span></div>
-        <div class="stat-row"><span><strong>£0 / Built-In floor</strong> (minimum viable UK baseline)</span><span class="mono">${fmtGbp(plan.freeFloorMonthlyGbp)}/mo (${fmtGbp(plan.freeFloorAnnualGbp)}/yr)</span></div>
+        <div class="stat-row">
+          <span><strong>Estimated cost of your chosen level (tools only)</strong> — ${plan.seats} ${plan.seats === 1 ? "person" : "staff"}</span>
+          <span class="mono"><strong>${fmtGbp(plan.recommendedToolingMonthlyGbp)}/mo</strong> (${fmtGbp(plan.recommendedToolingAnnualGbp)}/yr)</span>
+        </div>
+        <div class="stat-row">
+          <span><strong>Free / built-in tools floor</strong> (minimum viable UK baseline)</span>
+          <span class="mono">${fmtGbp(plan.freeToolingFloorMonthlyGbp)}/mo (${fmtGbp(plan.freeToolingFloorAnnualGbp)}/yr)</span>
+        </div>
+        ${plan.isSme ? `<div class="stat-row">
+          <span><strong>Separate: Cyber Essentials certificate, Year 1</strong> (75% First Step Fund, or £0 Suppliers Grant)</span>
+          <span class="mono">${fmtGbp(plan.ceCertMinAnnualGbp)} + VAT/yr (${fmtGbp(plan.ceCertMinMonthlyGbp)}/mo eq.)</span>
+        </div>` : ""}
+        <p class="small-note">Indicative estimates in GBP based on verified UK per-seat and per-organisation prices checked 23 December 2026. Cyber Essentials is an annual certificate fee shown separately from security tools.</p>
       `;
     }
 
@@ -65,30 +87,32 @@ function initTriage(root) {
     if (outEl) {
       outEl.innerHTML = plan.layers.map((layer) => {
         const tiers = [
-          { key: "best", label: "Best-in-Class", badge: "badge-best" },
-          { key: "value", label: "Best-Value", badge: "badge-value" },
-          { key: "free", label: "Free / Built-In", badge: "badge-free" },
+          { key: "best", label: "Best-in-Class", cls: "tier-best" },
+          { key: "value", label: "Best-Value", cls: "tier-value" },
+          { key: "free", label: "Free / Built-In", cls: "tier-free" },
         ];
         return `
-          <div class="card" style="margin-bottom:16px;">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
-              <h3 style="margin:0;">${layer.category}</h3>
-              <span class="ladder-lab">Lab basis: ${layer.labSource}</span>
+          <div class="layer-block">
+            <div class="layer-head">
+              <h3>${layer.category}</h3>
+              <span class="layer-lab">Evidence: ${layer.labSource}</span>
             </div>
+            <p class="layer-why">${layer.plainWhy}</p>
             <div class="ladder-grid">
               ${tiers.map((t) => {
                 const opt = layer.options[t.key];
                 const isRec = plan.pickTier === t.key;
+                const priceLabel = opt.monthlyGbp === 0 ? "£0/mo" : `~${fmtGbp(opt.monthlyGbp)}/mo`;
                 return `
                   <div class="ladder-card ${isRec ? "recommended" : ""}">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                      <span class="badge ${t.badge}">${t.label}</span>
-                      ${isRec ? '<span class="badge badge-warn">Your pick</span>' : ""}
+                    <div class="ladder-card-head">
+                      <span class="tier-tag ${t.cls}">${t.label}</span>
+                      ${isRec ? '<span class="tier-tag tier-pick">Your level</span>' : ""}
                     </div>
-                    <strong>${opt.name}</strong>
-                    <div class="ladder-price">${opt.monthlyGbp === 0 ? "£0 / month" : "~" + fmtGbp(opt.monthlyGbp) + " / month"}</div>
-                    <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">${opt.why}</p>
-                    <a href="${opt.href}" style="font-size:0.84rem;font-weight:600;margin-top:auto;">Full lab comparison &rarr;</a>
+                    <h4 class="ladder-title">${opt.name}</h4>
+                    <div class="ladder-price">${priceLabel}</div>
+                    <p class="small-note">${opt.why}</p>
+                    <a href="${opt.href}" class="small-note">Compare in detail →</a>
                   </div>
                 `;
               }).join("")}
